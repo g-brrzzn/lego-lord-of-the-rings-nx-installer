@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>web installer</title>
+  <title>LEGO The Lord of the Rings: Switch installer</title>
   <meta name="description" content="Builds the Nintendo Switch package of a renut-ultimate port from your own copy of the game, in your browser.">
   <link rel="icon" href="./icon.png">
   <style>
@@ -143,18 +143,20 @@
   <section>
     <h2><span class="n">4. </span>Copy it to the Switch</h2>
     <ol>
-      <li>If you have an older version, delete its <code>switch/<span data-game="package"></span>/game_root</code> folder
-        first: an unpacked archive left there is used instead of the packed one.</li>
-      <li>Extract the zip to the root of the SD card: it makes <code>switch/<span data-game="package"></span>/</code>.</li>
-      <li>In <strong>Sphaira</strong>, find the game, press X to open Options and choose <strong>Install Forwarder</strong>.
-        Make sure <strong>Address Space</strong> is set to <strong>39-bit</strong>, choose <strong>Create Forwarder</strong>,
-        then start the game from the Home Screen.</li>
+      <li>Extract the zip to the root of the SD card: it makes <code>switch/lotr/</code> (and replaces
+        <code>switch/lotr/lotr.nro</code> when you update).</li>
+      <li>A forwarder made for an earlier version starts this one as it is. For a new install: in <strong>Sphaira</strong>,
+        find the game, press X to open Options and choose <strong>Install Forwarder</strong>. Make sure
+        <strong>Address Space</strong> is set to <strong>39-bit</strong>, choose <strong>Create Forwarder</strong>, then
+        start the game from the Home Screen.</li>
+      <li>With the game's files in the zip (<code>switch/lotr/game_root/</code>), the folder <code>sdmc:/lotr/</code> of an
+        earlier version is no longer read: you may delete it to free about 6 GB.</li>
       <li data-text="settings"></li>
     </ol>
   </section>
   <footer>
     <p>Made with renut_nx_ultimate_installer (GPL-3.0), from kameo-nx-installer, rr6-nx-installer and
-      katamari-nx-installer. See NOTICES.md.</p>
+      katamari-nx-installer. See NOTICES.md. The port: <a href="https://github.com/g-brrzzn/lego-lord-of-the-rings-nx">lego-lord-of-the-rings-nx</a>.</p>
     <p data-text="footer"></p>
   </footer>
 </main>

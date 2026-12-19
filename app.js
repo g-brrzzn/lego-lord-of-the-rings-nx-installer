@@ -49,6 +49,8 @@ game.then((g) => {
   if (g.texts?.audio) $('audio-text').innerHTML = g.texts.audio;
   $('leave-out-row').hidden = !g.leave_out;  // ilomilo-nx (2026-11-26): the trial's movie, left out by default
   if (g.leave_out?.text) $('leave-out-text').innerHTML = g.leave_out.text;
+  // lotr-nx-installer (2026-12-18): a leave-out box unticked by default (game.json leave_out.default: false)
+  if (g.leave_out && g.leave_out.default === false && $('leave-out')) $('leave-out').checked = false;
   create.textContent = `Create ${g.package}.zip`;
   manifest.then((m) => {
     $('version').textContent = `version ${m.version}`;

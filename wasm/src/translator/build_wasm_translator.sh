@@ -21,11 +21,14 @@ if ! command -v em++ >/dev/null 2>&1; then
   PATH="$EMSDK/upstream/emscripten:$PATH"
 fi
 echo "em++: $(em++ --version | head -1)"
+# lotr-nx-installer (2026-12-18): -DNDEBUG, as the port's native XenosRecomp is built (Release): its asserts are off, and
+# shader_recompiler.cpp's assert(locatedInput) has a fallback right after it, which an assert build never reaches (one
+# LEGO The Lord of the Rings shader stopped the page there).
 XENOS=$BANJO_NX/app/thirdparty/reblue-XenosRecomp/XenosRecomp
 XXHASH_DIR=$BANJO_NX/sdk/thirdparty/xxHash
 FMT_DIR=$BANJO_NX/sdk/thirdparty/fmt/include
 em++ -std=c++20 -O2 -I"$XENOS/.." -I"$XENOS" -I"$FMT_DIR" -I"$XXHASH_DIR" -include "$HERE/renut_hlsl_pch.h" \
-  -Wno-null-arithmetic -fms-extensions -DFMT_HEADER_ONLY -DXXH_INLINE_ALL -DRENUT_RECOMP \
+  -Wno-null-arithmetic -fms-extensions -DFMT_HEADER_ONLY -DXXH_INLINE_ALL -DRENUT_RECOMP -DNDEBUG \
   "$HERE/renut_hlsl_frontend.cpp" "$XENOS/shader_recompiler.cpp" -o "$OUT/renut_hlsl.mjs" \
   -sEXPORT_NAME=createRenutHlslModule -sEXPORT_ES6=1 -sMODULARIZE=1 -sINVOKE_RUN=0 -sEXIT_RUNTIME=0 \
   -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=4MB -sEXPORTED_RUNTIME_METHODS=FS,callMain -sENVIRONMENT=web,worker,node
