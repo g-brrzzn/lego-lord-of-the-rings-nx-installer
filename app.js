@@ -31,7 +31,7 @@ let downloadFrame = null;
 
 // the texts of game.json (trusted: the port's own file, as the page's HTML is)
 game.then((g) => {
-  document.title = `${g.package} web installer`;
+  document.title = `${g.title || g.package} web installer`;
   for (const el of document.querySelectorAll('[data-game]')) el.textContent = g[el.dataset.game];
   for (const el of document.querySelectorAll('[data-text]')) el.innerHTML = g.texts?.[el.dataset.text] || '';
   if ($('dlc-step')) $('dlc-step').hidden = !g.dlc;  // a port's page may leave the DLC step out (blur-nx-installer)
