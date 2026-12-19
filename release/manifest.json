@@ -48378,25 +48378,25 @@
         ],
         "nro": []
       },
-      "variants_sha256": "1c626a992d0033a6d7158a6675b75e9e4c8703bbe086b6337f414b4151e0ab6b",
+      "variants_sha256": "184c2cf03a12ff8aa226089c1a7205e34f344cba557af8fdd653c5ed0574ad92",
       "coverage": [
         {
           "name": "standard",
           "file": "variants.txt",
           "min_score": 0.2,
-          "sha256": "1c626a992d0033a6d7158a6675b75e9e4c8703bbe086b6337f414b4151e0ab6b",
-          "variants": 53479,
-          "total": 53479,
-          "card_bytes": 117119010
+          "sha256": "184c2cf03a12ff8aa226089c1a7205e34f344cba557af8fdd653c5ed0574ad92",
+          "variants": 53523,
+          "total": 53523,
+          "card_bytes": 117215370
         },
         {
           "name": "more",
           "file": "variants_more.txt",
           "min_score": 0.05,
-          "sha256": "b20c63117d0d7b2058bf4c7a8b5663143422438dc89028d70e1d08d301affe7a",
-          "variants": 51640,
-          "total": 105119,
-          "card_bytes": 230210610
+          "sha256": "8f953bd7c3b43b28fd08b65d7493bdf99062a466129f4d29d6b2fc4e1b36ded2",
+          "variants": 51624,
+          "total": 105147,
+          "card_bytes": 230271930
         }
       ],
       "files": [
@@ -48416,7 +48416,7 @@
       "dksh_dict_train": 131072,
       "dksh_level": 19,
       "deko3d_glsl_sha256": "548645ffa56982eaf44c4cd7eea4a612d54d801c53ecef9dcc506a5b09c3650f",
-      "deko3d_shaders_sha256": "201c3aac5b2b9811bdb25d1cd927f27c5fc503a426ab00cfcb6930a080c4a044"
+      "deko3d_shaders_sha256": "f01e2be6493843bfbe15473db79a13c9ffdf6b79ab51799e8dc7dee3926d866e"
     }
   ],
   "shader_common_sha256": "28d3d7a4f35ab37ed66f1d1f6aeaa9d93542f263bb7ee3cc14e3c0285ec844f1"
