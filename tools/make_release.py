@@ -133,9 +133,15 @@ def main():
     # the native package's, trained on the shaders' GLSL: in ssasr-nx's app/out/renut_switch_release/sd/deko3d_glsl.bin
     # at byte 32, right after the header, its size at byte 12). Not copied to the SD card.
     ap.add_argument('--glsl-dict', default=None, help='release/deko3d_glsl.dict: the shaders\' zstd dictionary')
+    # lotr-nx-installer (2026-12-19): both dictionaries trained by the page from the player's own shaders (lib/zstd.js
+    # trainDict), so that no dictionary made from a game's shaders is published (both .dict files are then removed)
+    ap.add_argument('--train-dicts', type=int, default=0, metavar='BYTES',
+                    help="the page trains both zstd dictionaries (this size) instead of --glsl-dict / --dksh-dict")
     a = ap.parse_args()
     if a.variant_bytes is None:  # the 1.0.1 cache's mean, raw or compressed (6.23x at zstd 19 against its dictionary)
-        a.variant_bytes = 2190 if a.dksh_dict else 13645
+        a.variant_bytes = 2190 if (a.dksh_dict or a.train_dicts) else 13645
+    if a.train_dicts and (a.glsl_dict or a.dksh_dict):
+        sys.exit('--train-dicts replaces --glsl-dict and --dksh-dict')
     game_cfg = json.load(open(os.path.join(HERE, 'game.json'), encoding='utf-8'))
     image = open(a.image or os.path.join(a.port, 'out', 'renut_image.bin'), 'rb').read()
     dump = a.dump or os.path.join(a.port, 'out', 'renut_shader_dump')
@@ -269,6 +275,11 @@ def main():
         build['dksh_level'] = a.dksh_level
     elif os.path.exists(os.path.join(REL, 'deko3d_shaders.dict')):
         os.remove(os.path.join(REL, 'deko3d_shaders.dict'))
+    if a.train_dicts:
+        build['glsl_dict_train'] = build['dksh_dict_train'] = a.train_dicts
+        build['dksh_level'] = a.dksh_level
+        if os.path.exists(os.path.join(REL, 'deko3d_glsl.dict')):
+            os.remove(os.path.join(REL, 'deko3d_glsl.dict'))
 
     path = os.path.join(REL, 'manifest.json')
     manifest = {'version': a.version, 'builds': []}

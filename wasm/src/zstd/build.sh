@@ -2,7 +2,7 @@
 # Builds wasm/zstd.mjs + wasm/zstd.wasm: zstd's compressor with a dictionary for lib/package.js (the shaders' GLSL
 # package compressed as the NRO reads it from memory; ssasr-nx-installer, 2026-11-28), from:
 #   ssasr_zstd.c  this folder: the exports (zs_dict, zs_compress, zs_bound, zs_malloc, zs_free, zs_version)
-#   common/, compress/, zstd.h, zstd_errors.h, zdict.h  zstd 1.5.7's lib files (BSD, LICENSE here), unmodified: the
+#   common/, compress/, dictBuilder/ (the dictionary trainer, lotr-nx-installer 2026-12-19), zstd.h, zstd_errors.h, zdict.h  zstd 1.5.7's lib files (BSD, LICENSE here), unmodified: the
 #                 copy in ssasr-nx's app/thirdparty/reblue-XenosRecomp/thirdparty/zstd
 #
 #   EMSDK  an emsdk folder (used when emcc is not on PATH; default: D:/sonic adventure 2/_tools/emsdk)
@@ -27,13 +27,13 @@ echo "emcc: $(emcc --version | head -1)"
 
 # zstdmt_compress.c is left out (no threads: ZSTD_MULTITHREAD is not defined, and nothing here calls it).
 SRC=()
-for f in "$HERE"/common/*.c "$HERE"/compress/*.c; do  # an array: the installer's path has spaces
+for f in "$HERE"/common/*.c "$HERE"/compress/*.c "$HERE"/dictBuilder/*.c; do  # an array: the installer's path has spaces
   case "$f" in *zstdmt_compress.c) ;; *) SRC+=("$f") ;; esac
 done
-emcc -O3 -std=c11 -DZSTD_DISABLE_ASM -DZSTD_NO_INTRINSICS -I"$HERE" -I"$HERE/common" "$HERE/ssasr_zstd.c" "${SRC[@]}" \
+emcc -O3 -std=c11 -DZSTD_DISABLE_ASM -DZSTD_NO_INTRINSICS -I"$HERE" -I"$HERE/common" -I"$HERE/compress" -I"$HERE/dictBuilder" "$HERE/ssasr_zstd.c" "${SRC[@]}" \
   -o "$OUT/zstd.mjs" \
   -sEXPORT_ES6=1 -sMODULARIZE=1 -sEXPORT_NAME=createZstdModule -sENVIRONMENT=web,worker,node \
   -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=512MB -sFILESYSTEM=0 -sINVOKE_RUN=0 -sEXIT_RUNTIME=0 \
-  -sEXPORTED_FUNCTIONS=_zs_dict,_zs_compress,_zs_bound,_zs_malloc,_zs_free,_zs_version \
+  -sEXPORTED_FUNCTIONS=_zs_dict,_zs_compress,_zs_bound,_zs_malloc,_zs_free,_zs_version,_zs_train \
   -sEXPORTED_RUNTIME_METHODS=HEAPU8
 ls -l "$OUT/zstd.mjs" "$OUT/zstd.wasm"

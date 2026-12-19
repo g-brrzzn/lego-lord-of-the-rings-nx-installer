@@ -28,7 +28,7 @@
   "leave_out": {
     "match": ".*",
     "default": false,
-    "text": "Leave out the game's files: tick this if your SD card already has them in <code>sdmc:/lotr/</code> (from version 0.1.x or 0.2.0). The zip then holds only the game, its shaders and their cache (about 0.3 GB instead of 6 GB); the game keeps reading <code>sdmc:/lotr/</code>."
+    "text": "Leave out the game's files: tick this if your SD card already has them in <code>sdmc:/lotr/</code> (from version 0.1.x or 0.2.0). The zip then holds only the game, its shaders and their cache (about 0.2 GB instead of 6.2 GB); the game keeps reading <code>sdmc:/lotr/</code>."
   },
   "texts": {
     "game": "Your Xbox 360 disc of LEGO The Lord of the Rings (World release) as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code> and <code>GAME.DAT</code>, <code>GAME0.DAT</code>-<code>GAME4.DAT</code>), for example the <code>lotr</code> folder of your SD card.",

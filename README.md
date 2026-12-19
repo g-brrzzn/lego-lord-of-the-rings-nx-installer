@@ -1,3 +1,31 @@
+# LEGO The Lord of the Rings: Switch web installer
+
+The page: **https://g-brrzzn.github.io/lego-lord-of-the-rings-nx-installer/**. The port:
+[lego-lord-of-the-rings-nx](https://github.com/g-brrzzn/lego-lord-of-the-rings-nx).
+
+It makes the Switch package of the port from the player's own Xbox 360 disc (World release), in the browser: the game's
+6,725 shaders (280 in `default.xex`, 6,445 in 329 files of `GAME*.DAT`, TT Games' DFLT chunks read by
+`lib/tt_inflate.js`), the 53,479 shader variants compiled for the Switch (a "more" level adds about 51,600), and, unless left
+out, the game's files in `switch/lotr/game_root/` with the folder's index. The release NRO has none of the game in it.
+
+What this fork changes from the template (renut_nx_ultimate_installer, below):
+- `game.json`: LOTR's package; no packing (the archives are already compressed, or audio and video); the leave-out box,
+  unticked by default, for a card that has the game in `sdmc:/lotr/` (the port's 0.1.x and 0.2.0); `app.js` reads its
+  `default`.
+- `lib/tt_inflate.js` and the `tt_dflt` coding in `lib/sources.js` (`test/tt_inflate_node.mjs`); `default.xex`'s scan
+  takes any `0x102A11xx` container (one is `0x102A1111`).
+- Both zstd dictionaries (the GLSL package's and the variants') are trained on the page from the player's own shaders
+  (`wasm/zstd` with zstd 1.5.7's `dictBuilder/`, `zs_train`; `lib/zstd.js` `trainDict`, `lib/build.js`
+  `compileVariantsTrained`; `tools/make_release.py --train-dicts 131072`): a dictionary trained on a game's shaders holds
+  pieces of them, so `release/` has none.
+- `wasm/renut_hlsl` and `wasm/uam` built from the port's tree (Emscripten 6.0.11; the translator with `-DNDEBUG`, as the
+  port's native one), `py/` from the port; `release/` from the port's `tools/lotr_shader_records.py` and
+  `tools/make_release.py`.
+
+Outputs of the tests (zips, shader files) are game data: never commit or share them.
+
+---
+
 # renut_nx_ultimate_installer
 
 The web installer for ports made from the ultimate base ([renut_nx_ultimate_base](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_base)).

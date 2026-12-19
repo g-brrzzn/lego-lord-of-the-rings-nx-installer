@@ -6,6 +6,7 @@
 #include <stdlib.h>
 
 #include "zstd.h"
+#include "zdict.h"
 
 static ZSTD_CCtx *g_cctx;
 static ZSTD_CDict *g_cdict;
@@ -28,4 +29,18 @@ size_t zs_compress(void *dst, size_t cap, const void *src, size_t n) {
   if (!g_cdict || !g_cctx) return 0;
   const size_t r = ZSTD_compress_usingCDict(g_cctx, dst, cap, src, n, g_cdict);
   return ZSTD_isError(r) ? 0 : r;
+}
+
+// lotr-nx-installer (2026-12-19): a dictionary trained here, from the shaders the page made of the player's own disc,
+// so that no dictionary made from a game's shaders is published with the page. n samples, back to back in samples,
+// their sizes in sizes; the dictionary (at most cap bytes) into dst. Its size, or 0 when zstd could not make one.
+// ZDICT_trainFromBuffer: fastCover with its default parameters, as the port's tools (Python's compression.zstd
+// train_dict); single-threaded and the same bytes for the same samples.
+size_t zs_train(void *dst, size_t cap, const void *samples, const unsigned *sizes, unsigned n) {
+  size_t *wide = malloc(sizeof(size_t) * (n ? n : 1));
+  if (!wide) return 0;
+  for (unsigned i = 0; i < n; i++) wide[i] = sizes[i];
+  const size_t r = ZDICT_trainFromBuffer(dst, cap, samples, wide, n);
+  free(wide);
+  return ZDICT_isError(r) ? 0 : r;
 }
